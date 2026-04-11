@@ -17,10 +17,7 @@ test.describe('GUI Elements and Form Interactions', () => {
             address: '123 Automation Lane, QA City'
         };
 
-        // Strict Encapsulation: All element interactions happen via the POM methods
         await practicePage.fillBasicForm(formData);
-        
-        // Assertions can be part of POM to abstract Playwright expects, or here on specific values evaluated via POM properties
         await practicePage.verifyFormInputs({ name: formData.name, email: formData.email });
     });
 
@@ -30,8 +27,7 @@ test.describe('GUI Elements and Form Interactions', () => {
         await practicePage.selectCountry('Japan');
         await practicePage.selectColors(['Red', 'Green', 'Blue']);
         
-        // Let POM evaluate current states conceptually
         const countryValue = await practicePage.countryDropdown.inputValue();
-        expect(countryValue).toBe('japan'); // the internal value string is often lowercase even if label is capitalized
+        expect(countryValue).toBe('japan');
     });
 });
