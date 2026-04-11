@@ -10,6 +10,4 @@ export class BasePage {
     async navigate(url: string) {
         await this.page.goto(url);
     }
-
-    // Common utility methodologies can be added here
 }
