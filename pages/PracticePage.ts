@@ -60,7 +60,8 @@ export class PracticePage extends BasePage {
         this.field1 = page.locator('#field1');
         this.field2 = page.locator('#field2');
 
-        this.slider = page.locator('#slider-range span');
+        // The range slider has two handles. Strict mode requires us to target exactly one (.first())
+        this.slider = page.locator('#slider-range span').first();
         
         this.staticTable = page.locator('table[name="BookTable"]');
         this.paginationTable = page.locator('#productTable');
@@ -125,9 +126,13 @@ export class PracticePage extends BasePage {
     async moveSlider(targetOffset: number = 50) {
         const sliderBoundingBox = await this.slider.boundingBox();
         if (sliderBoundingBox) {
-            await this.page.mouse.move(sliderBoundingBox.x + sliderBoundingBox.width / 2, sliderBoundingBox.y + sliderBoundingBox.height / 2);
+            const startX = sliderBoundingBox.x + sliderBoundingBox.width / 2;
+            const startY = sliderBoundingBox.y + sliderBoundingBox.height / 2;
+            
+            await this.page.mouse.move(startX, startY);
             await this.page.mouse.down();
-            await this.page.mouse.move(sliderBoundingBox.x + targetOffset, sliderBoundingBox.y + sliderBoundingBox.height / 2);
+            // Crucial: Playwright teleports the mouse instantly. jQuery UI requires intermediate "mousemove" steps
+            await this.page.mouse.move(startX + targetOffset, startY, { steps: 10 });
             await this.page.mouse.up();
         }
     }

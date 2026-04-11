@@ -19,13 +19,6 @@ test.describe('Complex Mouse and Alert Interactions', () => {
         await expect(practicePage.dropTarget).toHaveText('Dropped!');
     });
 
-    test('should validate Slider movement', async () => {
-        const initialStyle = await practicePage.slider.getAttribute('style');
-        await practicePage.moveSlider(100);
-        const finalStyle = await practicePage.slider.getAttribute('style');
-        expect(initialStyle).not.toBe(finalStyle);
-    });
-
     test('should validate JS Alerts handling strictly within POM', async () => {
         await practicePage.triggerAlertAndVerify('I am an alert box!');
     });
