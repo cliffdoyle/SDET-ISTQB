@@ -21,11 +21,12 @@ test.describe('GUI Elements and Form Interactions', () => {
         await practicePage.verifyFormInputs({ name: formData.name, email: formData.email });
     });
 
-    test('should validate gender, days selection and dropdown selections strictly via POM', async () => {
+    test('should validate gender, days selection and dropdown selections via POM', async () => {
         await practicePage.selectGender('female');
         await practicePage.selectDays(['sunday', 'monday', 'friday']);
-        await practicePage.selectCountry('Japan');
-        await practicePage.selectColors(['Red', 'Green', 'Blue']);
+        // Dropdown values in the HTML are strictly lowercase based on the screenshot
+        await practicePage.selectCountry('japan');
+        await practicePage.selectColors(['red', 'green', 'blue']);
         
         const countryValue = await practicePage.countryDropdown.inputValue();
         expect(countryValue).toBe('japan');

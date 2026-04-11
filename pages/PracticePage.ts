@@ -101,7 +101,7 @@ export class PracticePage extends BasePage {
     }
 
     async selectColors(colors: string[]) {
-        await this.colorsDropdown.selectOption(colors.map(color => ({ label: color })));
+        await this.colorsDropdown.selectOption(colors.map(color => ({ value: color })));
     }
 
     async verifyFormInputs(expected: { name: string, email: string }) {
