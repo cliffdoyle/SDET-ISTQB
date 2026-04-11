@@ -67,7 +67,7 @@ export class PracticePage extends BasePage {
         this.field1 = page.locator('#field1');
         this.field2 = page.locator('#field2');
 
-        this.slider = page.locator('#slider-range span'); // Slider handle typically exists inside the range in jQuery UI
+        this.slider = page.locator('#slider-range span').first(); // Slider handle typically exists inside the range in jQuery UI
         
         this.staticTable = page.locator('table[name="BookTable"]');
         this.paginationTable = page.locator('#productTable');
@@ -107,7 +107,7 @@ export class PracticePage extends BasePage {
 
     async selectCountry(country: string) {
         // Use value matching instead of label which guarantees robustness against case-insensitive text labels
-        await this.countryDropdown.selectOption({ value: country });
+        await this.countryDropdown.selectOption({ value: country.toLowerCase() });
     }
 
     async selectColors(colors: string[]) {
