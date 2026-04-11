@@ -24,7 +24,6 @@ test.describe('GUI Elements and Form Interactions', () => {
     test('should validate gender, days selection and dropdown selections via POM', async () => {
         await practicePage.selectGender('female');
         await practicePage.selectDays(['sunday', 'monday', 'friday']);
-        // Dropdown values in the HTML are strictly lowercase based on the screenshot
         await practicePage.selectCountry('japan');
         await practicePage.selectColors(['red', 'green', 'blue']);
         
